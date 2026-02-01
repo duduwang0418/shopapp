@@ -456,3 +456,47 @@ class _AuctionPageState extends State<AuctionPage> {
   }
 }
 }
+import 'package:flutter/material.dart';
+import '../services/database_service.dart';
+import '../models/item_model.dart';
+
+class AuctionPage extends StatelessWidget {
+  const AuctionPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final dbService = DatabaseService();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('拍賣大廳')),
+      body: StreamBuilder<List<AuctionItem>>(
+        stream: dbService.getAuctionItems(),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) return const Center(child: Text('發生錯誤'));
+          if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+
+          final items = snapshot.data!;
+          return ListView.builder(
+            itemCount: items.length,
+            itemBuilder: (context, index) {
+              final item = items[index];
+              return ListTile(
+                leading: Image.network(item.imageUrl, width: 50, fit: BoxFit.cover),
+                title: Text(item.title),
+                subtitle: Text('目前出價: \$${item.currentPrice}'),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () {
+                  // 這裡之後接商品詳情頁
+                },
+              );
+            },
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => dbService.addItem("測試商品", 100.0, "這是一個測試描述"),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}

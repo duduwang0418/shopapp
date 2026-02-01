@@ -85,3 +85,66 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
+
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool isLogin = true;
+
+  // 執行 登入 或 註冊
+  Future<void> _authenticate() async {
+    try {
+      if (isLogin) {
+        await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: _emailController.text.trim(),
+          password: _passwordController.text.trim(),
+        );
+      } else {
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: _emailController.text.trim(),
+          password: _passwordController.text.trim(),
+        );
+      }
+    } on FirebaseAuthException catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? '驗證失敗')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(isLogin ? '登入拍賣系統' : '註冊帳號')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(controller: _emailController, decoration: const InputDecoration(labelText: '電子郵件')),
+            TextField(controller: _passwordController, decoration: const InputDecoration(labelText: '密碼'), obscureText: true),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _authenticate,
+              child: Text(isLogin ? '登入' : '註冊'),
+            ),
+            TextButton(
+              onPressed: () => setState(() => isLogin = !isLogin),
+              child: Text(isLogin ? '沒有帳號？去註冊' : '已有帳號？去登入'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

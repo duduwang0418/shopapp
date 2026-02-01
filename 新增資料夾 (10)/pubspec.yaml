@@ -1,0 +1,53 @@
+name: online_auction_app
+description: 線上拍賣應用 - 支援 App 和 Web
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Firebase
+  firebase_core: ^3.0.0
+  cloud_firestore: ^5.0.0
+  firebase_auth: ^5.0.0
+  firebase_storage: ^12.0.0
+  
+  # UI/UX
+  cupertino_icons: ^1.0.0
+  get: ^4.6.6
+  provider: ^6.0.0
+  
+  # 資料處理
+  intl: ^0.19.0
+  image_picker: ^1.0.0
+  cached_network_image: ^3.3.0
+  
+  # 功能相關
+  http: ^1.1.0
+  dio: ^5.3.0
+  shared_preferences: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_linter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/
+    
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
